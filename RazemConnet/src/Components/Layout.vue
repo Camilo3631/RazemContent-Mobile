@@ -1,5 +1,5 @@
 <template>
-   <div class="w-full flex flex-col bg-salte-800 text-white min-h-[600px]">
+   <div class="w-full flex flex-col bg-slate-800 text-white min-h-[600px]">
     <Navbar/>
     <main>
       <slot/>

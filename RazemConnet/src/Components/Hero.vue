@@ -1,6 +1,6 @@
 <template>
- <section class="min-h-[400px] md:min-h-[600px] flex items-center justify-center  bg-slate-800 text-white px-6">
-    <div class="mx-w-2xl text-center">
+ <section class="min-h-[calc(100VH-theme(spacing.16))] flex items-center justify-center  bg-slate-800 text-white px-6">
+    <div class="max-w-2xl text-center">
       <h1 class="text-4xl md:text-6xl font-bold mb-4">
        RazemConnect
       </h1>

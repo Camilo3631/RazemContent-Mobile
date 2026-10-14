@@ -57,4 +57,4 @@ const useUsers = (): UseUsersReturn => {
     };
 }
 
-export default { useUsers };
+export  { useUsers };

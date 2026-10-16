@@ -1,13 +1,14 @@
 import { defineStore } from "pinia";
 import { ref, Ref } from 'vue';
 
-interface Chat {
+export interface Chat {
   id: string;
   name: string;
   lastMessage: string;
   date: string;
   time: string;
   read: boolean;
+  unread?: number;
 }
 interface Contact {
   contactId: string;

@@ -1,9 +1,10 @@
 import { ref, Ref } from 'vue';
 
-interface User {
+export interface User {
   id: string;
   username: string;
   email: string;
+  _id?: string;
   [key: string]: any;
 }
 
@@ -57,4 +58,4 @@ const useUsers = (): UseUsersReturn => {
     };
 }
 
-export  { useUsers };
+export { useUsers };

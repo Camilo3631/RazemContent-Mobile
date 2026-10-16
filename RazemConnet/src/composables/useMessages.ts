@@ -1,12 +1,13 @@
 import { ref } from 'vue';
 
-interface Message {
+export interface Message {
     id: string | number;
     senderId: string | number;
     receiverId: string | number;
     content: string;
     read: boolean;
     createdAt?: string;
+    _id?: string;
 }
 
 type UserId = string | number;

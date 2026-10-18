@@ -86,7 +86,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { RouterLink } from 'vue-router';
-import Layout from '@/Components/Layout.vue';
+import Layout from '@/components/Layout.vue';
 import { OhVueIcon, addIcons } from 'oh-vue-icons';
 import { FaEye, FaEyeSlash } from 'oh-vue-icons/icons';
 import { useRegister } from '@/composables/useRegister';

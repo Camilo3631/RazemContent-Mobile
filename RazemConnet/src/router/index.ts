@@ -1,6 +1,5 @@
-import { createRouter, createWebHistory } from '@ionic/vue-router';
+import { createRouter, createWebHashHistory } from '@ionic/vue-router';
 import { RouteRecordRaw } from 'vue-router';
-
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -10,8 +9,7 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/home',
     name: 'Home',
-    component: () => import('@/views/HomePage.vue'),
-    alias: '/home'
+    component: () => import('@/views/HomePage.vue')
   },
   {
     path: '/login',
@@ -27,12 +25,20 @@ const routes: Array<RouteRecordRaw> = [
     path: '/dashboard',
     name: 'Dashboard',
     component: () => import('@/views/DashboardPage.vue')
+  },
+  {
+     path: '/profile',
+     name:  '/Profile',
+     component: () => import('@/views/ProfilePage.vue')
   }
 ]
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(),
   routes
 })
 
 export default router
+
+
+

@@ -1,0 +1,86 @@
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useDashboard } from '@/composables/useDashboard'
+
+const useProfile = () => {
+  const router = useRouter()
+  const { currentUser } = useDashboard()
+
+  const editingName = ref(false)
+  const editedName = ref('')
+
+  const apiUrl: string = import.meta.env.VITE_API_URL
+
+  const editName = (): void => {
+    editedName.value = currentUser.value.name
+    editingName.value = true
+  }
+
+  const saveName = async (): Promise<void> => {
+    const username = editedName.value.trim()
+
+    if (!username || !currentUser.value.id || username === currentUser.value.name) {
+      editingName.value = false
+      return
+    }
+
+    try {
+      const response = await fetch(`${apiUrl}/api/users/${currentUser.value.id}`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ username })
+      })
+
+      if (response.ok) {
+        currentUser.value.name = username
+      }
+    } catch (error) {
+      console.error('Error al actualizar nombre:', error)
+    } finally {
+      editingName.value = false
+    }
+  }
+
+  const deleteAccount = async (): Promise<void> => {
+    if (!currentUser.value.id) {
+      return
+    }
+
+    const confirmed = window.confirm(
+      '¿Seguro que quieres eliminar tu cuenta? Esta acción no se puede deshacer.'
+    )
+
+    if (!confirmed) {
+      return
+    }
+
+    try {
+      const response = await fetch(`${apiUrl}/api/users/${currentUser.value.id}`, {
+        method: 'DELETE',
+        credentials: 'include'
+      })
+
+      if (!response.ok) {
+        return
+      }
+
+      await router.push('/home')
+    } catch (error) {
+      console.error('Error al eliminar la cuenta:', error)
+    }
+  }
+
+  return {
+    currentUser,
+    editingName,
+    editedName,
+    editName,
+    saveName,
+    deleteAccount
+  }
+}
+
+export { useProfile }

@@ -3,13 +3,19 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
+  "main": "electron/main.cjs",
+  "author": "Camilo Acosta",
+  "description": "An Ionic project",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc && vite build",
     "preview": "vite preview",
     "test:e2e": "cypress run",
     "test:unit": "vitest",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "electron:dev": "npm run build && electron-builder --dir",
+    "electron:dev-server": "electron electron/main.cjs",
+    "electron:build": "npm run build && electron-builder --mac"
   },
   "dependencies": {
     "@capacitor/app": "8.1.1",
@@ -20,6 +26,7 @@
     "@ionic/vue": "^9.0.0",
     "@ionic/vue-router": "^9.0.0",
     "@tailwindcss/vite": "^4.3.3",
+    "electron-serve": "^3.0.1",
     "ionicons": "^8.1.0",
     "oh-vue-icons": "^1.0.0-rc3",
     "pinia": "^4.0.3",
@@ -35,6 +42,8 @@
     "@vue/eslint-config-typescript": "^12.0.0",
     "@vue/test-utils": "^2.3.0",
     "cypress": "^13.5.0",
+    "electron": "^30.5.1",
+    "electron-builder": "^26.15.3",
     "eslint": "^8.35.0",
     "eslint-plugin-vue": "^9.9.0",
     "jsdom": "^22.1.0",
@@ -44,5 +53,28 @@
     "vitest": "^4.0.0",
     "vue-tsc": "^2.1.10"
   },
-  "description": "An Ionic project"
+  "build": {
+    "appId": "com.razemconnet.app",
+    "productName": "RazemConnet",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "asar": false,
+    "mac": {
+      "category": "public.app-category.social-networking",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    }
+  }
 }

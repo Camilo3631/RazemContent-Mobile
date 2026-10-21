@@ -45,3 +45,6 @@ playwright-report/
 .env
 .env.local
 .env.*.local
+
+# Electron build output
+release

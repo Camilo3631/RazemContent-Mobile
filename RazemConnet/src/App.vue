@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import SplashScreen from '@/Components/SplashScreen.vue';
+import SplashScreen from '@/components/SplashScreen.vue';
 import { RouterView } from 'vue-router';
 import { IonApp} from '@ionic/vue';
 

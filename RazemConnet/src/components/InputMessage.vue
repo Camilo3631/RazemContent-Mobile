@@ -9,19 +9,21 @@
       @keyup.enter="emit('send')"
     />
 
-    <ion-button
-      shape="round"
-      color="danger"
-      class="m-0"
-      @click="emit('send')"
-    >
-      <ion-icon slot="icon-only" :icon="send" />
-    </ion-button>
+    <button
+      type="button"
+      class="bg-red-600 hover:bg-red-700 text-white rounded-full p-2 flex items-center justify-center transition"
+      aria-label="Enviar mensaje"
+     @click="emit('send')"
+     >
+    <ion-icon :icon="send" class="text-xl" />
+   </button>
+
+   
   </div>
 </template>
 
 <script setup lang="ts">
-import { IonInput, IonButton, IonIcon } from '@ionic/vue'
+import { IonInput, IonIcon } from '@ionic/vue'
 import { send } from 'ionicons/icons'
 
 withDefaults(

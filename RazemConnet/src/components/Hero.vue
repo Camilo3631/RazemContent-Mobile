@@ -5,7 +5,7 @@
        RazemConnect
       </h1>
       <p class="text-lg text-slate-300">
-       Comunción en tiempo real, simple y segura.
+       Comunicación en tiempo real, simple y segura.
       </p>
     </div>
 </section>

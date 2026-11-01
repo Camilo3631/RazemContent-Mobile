@@ -21,7 +21,7 @@
            text-3x sm:text-4lx md:text-5x lg:text-6xl
            tracking-wide"
            >
-           RazemConnect
+           RazemContent
         </h1>
       </div>
     </div>

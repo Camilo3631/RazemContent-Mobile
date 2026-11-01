@@ -6,7 +6,7 @@ describe('Hero', () => {
   it('renders the title', () => {
     const wrapper = shallowMount(Hero);
 
-    expect(wrapper.text()).toContain('RazemConnect')
+    expect(wrapper.text()).toContain('RazemContent')
     
   })
 

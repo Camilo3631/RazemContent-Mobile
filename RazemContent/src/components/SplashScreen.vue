@@ -12,6 +12,7 @@
       <div>
         <img 
           src="@/assets/Logo.png"
+          alt="Logo"
           class="max-aut mb-6 w-64h h-64 sm:w-72 sm:h-72 md:w-80 md:h-80
           lg:w-96 lg:h-96 object-contai"
           >

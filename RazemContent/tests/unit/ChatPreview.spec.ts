@@ -42,7 +42,7 @@ vi.mock('@/composbles/useDashboard', () => ({
 describe('ChatPreviw', () => {
   const chat: ChatItem = {
     id: '2',
-    name: 'Daria',
+    name: 'Paloma',
     date: '20/8',
     time: '17:43',
     lastMessage: 'Hola',
@@ -66,7 +66,7 @@ describe('ChatPreviw', () => {
   it('renders the chat', () => {
     const wrapper = createWrapper()
 
-    expect(wrapper.text()).toContain('Daria')
+    expect(wrapper.text()).toContain('Paloma')
     expect(wrapper.text()).toContain('Hola')
     expect(wrapper.text()).toContain('20/8')
     expect(wrapper.text()).toContain('17:43')

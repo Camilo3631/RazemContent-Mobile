@@ -22,6 +22,11 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/views/VerifyCodePage.vue')
   },
   {
+    path: '/forgot-password',
+    name: 'ForgotPassword',
+    component: () => import('@/views/ForgotPasswordPage.vue')
+  },
+  {
     path: '/register',
     name: 'Register',
     component: () => import('@/views/RegisterPage.vue')

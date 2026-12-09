@@ -17,6 +17,11 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/views/LoginPage.vue')
   },
   {
+    path: '/verify-code',
+    name: 'VerifyCode',
+    component: () => import('@/views/VerifyCodePage.vue')
+  },
+  {
     path: '/register',
     name: 'Register',
     component: () => import('@/views/RegisterPage.vue')
